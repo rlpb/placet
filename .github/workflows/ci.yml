@@ -54,7 +54,10 @@ jobs:
           npm test 2>&1 | tee test-output.txt
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then exit "$status"; fi
-          skipped=$(sed -n 's/^# skipped \([0-9]*\)$/\1/p' test-output.txt)
+          # Node 22 prints the summary as TAP ("# skipped 0"), Node 23 and later
+          # with the spec reporter ("ℹ skipped 0"). Either is read; neither
+          # missing is an error, not a pass.
+          skipped=$(sed -nE 's/^(# |ℹ )skipped ([0-9]+)$/\2/p' test-output.txt)
           if [ -z "$skipped" ]; then
             echo "::error::could not read the skipped count from the test output"
             exit 1

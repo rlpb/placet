@@ -23,8 +23,13 @@ jobs:
         include:
           # 22 is the oldest Node the scripts promise to run on (package.json
           # engines), so it is tested rather than assumed.
-          - { os: ubuntu-latest, node: 22 }
-          - { os: ubuntu-latest, node: 24 }
+          #
+          # Linux is pinned to 24.04 because ubuntu-latest is moving to 26.04,
+          # where `playwright install --with-deps` fails on font packages that
+          # 26.04 no longer has (Playwright 1.65.2, December 2026). Move back to
+          # ubuntu-latest once a Playwright release lists 26.04 as supported.
+          - { os: ubuntu-24.04, node: 22 }
+          - { os: ubuntu-24.04, node: 24 }
           - { os: windows-latest, node: 22 }
           - { os: macos-latest, node: 22 }
     steps:

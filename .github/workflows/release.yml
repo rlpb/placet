@@ -34,7 +34,9 @@ jobs:
 
   verify:
     name: tests and version
-    runs-on: ubuntu-latest
+    # Pinned for the same reason as the Linux jobs in ci.yml: the browser
+    # dependencies do not install on 26.04 yet.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:

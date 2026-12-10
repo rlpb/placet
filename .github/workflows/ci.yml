@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 22 is the oldest Node the scripts promise to run on (package.json
+          # engines), so it is tested rather than assumed.
+          - { os: ubuntu-latest, node: 22 }
+          - { os: ubuntu-latest, node: 24 }
+          - { os: windows-latest, node: 22 }
+          - { os: macos-latest, node: 22 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - run: npm ci
+
+      # Nothing known-vulnerable in what the browser check installs. The skill
+      # itself has no runtime dependency, so these two are everything.
+      - name: Audit the dependencies
+        if: matrix.node == 22 && runner.os == 'Linux'
+        run: npm audit --audit-level=high
+
+      - name: Browser for the live audit and the cookie banner tests
+        run: npx playwright install --with-deps chromium
+
+      # The live-audit and banner tests skip themselves when no browser can
+      # start. A green run that never opened a page proves nothing about the
+      # banner, so the job fails if anything was skipped.
+      - name: Tests, none skipped
+        shell: bash
+        run: |
+          npm test 2>&1 | tee test-output.txt
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          skipped=$(sed -n 's/^# skipped \([0-9]*\)$/\1/p' test-output.txt)
+          if [ -z "$skipped" ]; then
+            echo "::error::could not read the skipped count from the test output"
+            exit 1
+          fi
+          if [ "$skipped" -ne 0 ]; then
+            echo "::error::$skipped tests were skipped"
+            exit 1
+          fi
+          echo "no test skipped"
+
+  validate-skill:
+    name: Agent Skills specification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v6
+      - name: Validate against the reference validator
+        run: uvx --from "git+https://github.com/agentskills/agentskills#subdirectory=skills-ref" skills-ref validate skills/placet
+
+  # The scans that every repository of mine runs, kept in one callable file so
+  # that improving one of them is a single edit copied across all of them.
+  # release.yml calls the same one.
+  guards:
+    uses: ./.github/workflows/guards.yml
+    with:
+      # placet is about Italian law, so Italian text is part of the product:
+      # the drafts for Italian sites, the banner strings, the statutes quoted in
+      # the references, the patterns the checks look for on Italian pages, and
+      # the disclaimer, which is bilingual on purpose.
+      language-excludes: "--exclude-dir=templates --exclude-dir=consent --exclude-dir=references --exclude=SKILL.md --exclude=scan.mjs --exclude=audit-live.mjs --exclude=DISCLAIMER.md"

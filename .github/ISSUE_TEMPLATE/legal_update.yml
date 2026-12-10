@@ -1,0 +1,28 @@
+name: Legal update / correction
+description: A rule changed or something in placet is legally inaccurate
+title: "[legal] "
+labels: [legal]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule or check affected
+      description: Check ID (e.g. CKE-01, CON-02) or reference file
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong or what changed
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source (Normattiva, Gazzetta Ufficiale, EUR-Lex, Garante, AgID, AGCM, court decision…)
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date the change applies from

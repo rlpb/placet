@@ -1,0 +1,15 @@
+# Netlify / Cloudflare Pages — place this file in the folder that gets published.
+# Start CSP as Content-Security-Policy-Report-Only, check the browser console, then enforce.
+# Add to script-src/connect-src/frame-src ONLY the third parties that load after consent
+# (e.g. https://www.googletagmanager.com https://*.google-analytics.com for GA4).
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Frame-Options: SAMEORIGIN
+  Cross-Origin-Opener-Policy: same-origin
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

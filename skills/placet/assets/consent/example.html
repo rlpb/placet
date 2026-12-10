@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esempio integrazione placet-consent</title>
+  <meta name="description" content="Pagina di esempio: come bloccare script ed embed finché l'utente non dà il consenso.">
+
+  <!-- 1. Banner: CSS + configurazione + script (tutto self-hosted, nessuna terza parte) -->
+  <link rel="stylesheet" href="placet-consent.css">
+  <!-- Configurazione in JSON: compatibile con una Content-Security-Policy senza 'unsafe-inline'.
+       version: aumentalo quando cambi terze parti o finalità (il banner viene riproposto).
+       Opzionali: "categories", "logEndpoint" (registro delle scelte), "lang", "texts". -->
+  <script type="application/json" id="placet-consent-config">
+    { "version": "1", "policyUrl": "/cookie-policy" }
+  </script>
+  <script src="placet-consent.js" defer></script>
+
+  <!-- 2. Google Analytics 4 BLOCCATO finché l'utente non accetta "Statistiche".
+          Con una CSP rigorosa sposta lo snippet inline in un file (es. /js/ga-init.js) e
+          caricalo con <script type="text/plain" data-consent="analytics" src="/js/ga-init.js">.
+          type="text/plain" impedisce l'esecuzione; data-consent indica la categoria.
+          Consent Mode v2 "basic": nessuna richiesta a Google prima del consenso. -->
+  <script type="text/plain" data-consent="analytics" src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX" async></script>
+  <script type="text/plain" data-consent="analytics">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <!-- 3. Meta Pixel BLOCCATO finché l'utente non accetta "Marketing" -->
+  <script type="text/plain" data-consent="marketing">
+    /* incolla qui lo snippet del pixel */
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Esempio</h1>
+
+    <!-- 4. Video YouTube: non carica nulla da Google finché l'utente non clicca.
+            Viene mostrato automaticamente un segnaposto con "Carica il contenuto". -->
+    <iframe data-consent="media" data-provider="YouTube (Google)"
+            data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+            title="Titolo descrittivo del video" width="560" height="315"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+    <!-- 5. Mappa: stessa tecnica. In alternativa usa un'immagine statica + link "Apri in Google Maps". -->
+    <iframe data-consent="media" data-provider="Google Maps"
+            data-src="https://www.google.com/maps/embed?pb=..."
+            title="Mappa: come raggiungerci" width="600" height="400"></iframe>
+  </main>
+
+  <footer>
+    <!-- 6. Link sempre disponibile per rivedere o revocare il consenso (obbligatorio) -->
+    <a href="#cookie-preferences" data-consent-open>Preferenze cookie</a>
+  </footer>
+</body>
+</html>

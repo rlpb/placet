@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Esempio — Consulenza a Roma</title>
+  <meta name="description" content="Studio Esempio offre consulenza a Roma: prenota una chiamata gratuita di 20 minuti.">
+  <link rel="canonical" href="https://www.esempio.it/">
+  <meta property="og:title" content="Studio Esempio">
+  <meta property="og:description" content="Consulenza a Roma.">
+  <meta property="og:image" content="https://www.esempio.it/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/placet-consent.css">
+  <style>
+    @font-face { font-family: "Inter"; src: url("/fonts/inter.woff2") format("woff2"); font-display: swap; }
+    a:focus-visible { outline: 3px solid #0b57d0; }
+  </style>
+  <script>window.placetConsentConfig = { policyUrl: '/cookie-policy.html' };</script>
+  <script src="/placet-consent.js" defer></script>
+  <script type="text/plain" data-consent="analytics" src="https://www.googletagmanager.com/gtag/js?id=G-TEST123" async></script>
+  <script type="text/plain" data-consent="analytics">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TEST123');
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LocalBusiness","name":"Studio Esempio","vatID":"IT01234567897","telephone":"+39 06 0000000","address":{"@type":"PostalAddress","streetAddress":"Via Esempio 1","addressLocality":"Roma","postalCode":"00100","addressCountry":"IT"}}
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Consulenza chiara, a Roma</h1>
+    <img src="/hero.avif" alt="Lo studio visto dall'ingresso" width="1200" height="600">
+    <a href="#contatti">Prenota una chiamata</a>
+    <iframe data-consent="media" data-provider="YouTube (Google)" data-src="https://www.youtube-nocookie.com/embed/abc123" title="Presentazione dello studio" width="560" height="315"></iframe>
+
+    <form id="contatti" action="/api/contatti" method="post">
+      <label for="nome">Nome</label>
+      <input id="nome" type="text" name="nome" autocomplete="name" required>
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" autocomplete="email" required>
+      <p>Usiamo i tuoi dati solo per risponderti. <a href="/privacy-policy.html">Informativa privacy</a>.</p>
+      <button type="submit">Invia richiesta</button>
+    </form>
+  </main>
+  <footer>
+    <p>Mario Rossi — Studio Esempio — Via Esempio 1, 00100 Roma — P.IVA 01234567897 — <a href="mailto:info@esempio.it">info@esempio.it</a> — <a href="tel:+39060000000">06 0000000</a></p>
+    <nav aria-label="Note legali">
+      <a href="/privacy-policy.html">Privacy policy</a>
+      <a href="/cookie-policy.html">Cookie policy</a>
+      <a href="#cookie-preferences" data-consent-open>Preferenze cookie</a>
+    </nav>
+  </footer>
+</body>
+</html>

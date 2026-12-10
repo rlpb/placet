@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; frame-src 'self'">
+  <title>CSP test</title>
+  <link rel="stylesheet" href="/placet-consent.css">
+  <script type="application/json" id="placet-consent-config">{ "policyUrl": "/cookie-policy", "storageKey": "csp-consent" }</script>
+  <script src="/placet-consent.js" defer></script>
+  <script type="text/plain" data-consent="analytics" src="/tracker.js"></script>
+</head>
+<body>
+  <h1>CSP</h1>
+  <iframe data-consent="media" data-src="/embed.html" title="Video" width="320" height="180"></iframe>
+</body>
+</html>

@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "ci"
+
+  # Only the browser check uses these, and only in development: the skill
+  # itself has no runtime dependency. Kept together so a Playwright bump and an
+  # axe-core bump land in one pull request and are tested as the pair CI runs.
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "deps"
+    groups:
+      browser-check:
+        patterns:
+          - "playwright"
+          - "axe-core"

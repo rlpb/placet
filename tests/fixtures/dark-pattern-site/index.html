@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banner con dark pattern</title>
+  <style>
+    #cb { position: fixed; bottom: 0; left: 0; right: 0; padding: 16px; background: #fff; border-top: 1px solid #ccc; font: 16px system-ui; }
+    #cb .yes { background: #0a7d2c; color: #fff; border: 0; padding: 16px 48px; font-size: 18px; font-weight: 700; }
+    #cb .no { background: none; border: 0; color: #888; font-size: 12px; text-decoration: underline; padding: 2px; }
+  </style>
+</head>
+<body>
+  <h1>Negozio</h1>
+  <div id="cb">
+    <p>Usiamo i cookie per migliorare la tua esperienza.</p>
+    <button class="yes" onclick="document.cookie='_ga=GA1.1.1.1; path=/'; this.parentNode.remove()">Accetta</button>
+    <button class="no" onclick="document.cookie='_ga=GA1.1.2.2; path=/'; this.parentNode.remove()">Rifiuta</button>
+  </div>
+  <script>document.cookie = '_ga=GA1.1.123.456; path=/; max-age=63072000';</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TEST123"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TEST123');
+  </script>
+  <script>!function(f,b,e,v,n,t,s){}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '000');</script>
+  <style>a:focus { outline: none; }</style>
+</head>
+<body>
+  <h1>Bottega Esempio</h1>
+  <h1>Prodotti eco-friendly a impatto zero</h1>
+  <img src="hero.jpg">
+  <a href="/carrello"><svg viewBox="0 0 10 10"></svg></a>
+  <button class="add-to-cart">Aggiungi al carrello</button>
+  <p><del>€ 49,00</del> € 29,00 — Solo 3 pezzi rimasti!</p>
+  <iframe src="https://www.youtube.com/embed/abc123" width="560" height="315"></iframe>
+  <iframe src="https://www.google.com/maps/embed?pb=xyz"></iframe>
+
+  <form action="/contatti" method="post">
+    <input type="text" name="nome" placeholder="Nome">
+    <input type="email" name="email" placeholder="Email">
+    <input type="checkbox" name="newsletter" checked> Iscrivimi alla newsletter e alle offerte
+    <button type="submit">Invia</button>
+  </form>
+
+  <section class="recensioni"><h2>Dicono di noi</h2><p>★★★★★ "Fantastico!"</p></section>
+
+  <div id="chat">Chatta con il nostro assistente virtuale</div>
+  <script>fetch('https://api.openai.com/v1/chat/completions', { headers: { Authorization: 'Bearer sk-proj-abcdefghijklmnopqrstuvwxyz0123456789ABCD' } });</script>
+
+  <footer>
+    <p>© 2026 Bottega Esempio S.r.l. — P.IVA 12345678901</p>
+    <a href="https://ec.europa.eu/consumers/odr">Piattaforma ODR</a>
+  </footer>
+</body>
+</html>

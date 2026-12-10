@@ -1,0 +1,190 @@
+/*! placet-consent v1.0.0 | MIT License
+ * All three choices share ONE button style on purpose: the Garante requires
+ * "commands and characters of equal size, emphasis and colours".
+ * Customise the variables below, never style Accept differently from Reject.
+ */
+:root {
+  --cc-bg: #ffffff;
+  --cc-fg: #1a1a1a;
+  --cc-muted: #4a4a4a;
+  --cc-border: #d0d0d0;
+  --cc-btn-bg: #1a1a1a;
+  --cc-btn-fg: #ffffff;
+  --cc-focus: #0b57d0;
+  --cc-radius: 10px;
+  --cc-z: 2147483000;
+  --cc-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cc-bg: #1c1c1e;
+    --cc-fg: #f2f2f2;
+    --cc-muted: #c7c7c7;
+    --cc-border: #3a3a3c;
+    --cc-btn-bg: #f2f2f2;
+    --cc-btn-fg: #111111;
+    --cc-focus: #8ab4f8;
+  }
+}
+
+.cc-banner,
+.cc-modal,
+.cc-embed {
+  font-family: var(--cc-font);
+  color: var(--cc-fg);
+  background: var(--cc-bg);
+  line-height: 1.5;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+.cc-banner *,
+.cc-modal *,
+.cc-embed * { box-sizing: border-box; }
+
+.cc-banner {
+  position: fixed;
+  z-index: var(--cc-z);
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(720px, calc(100% - 24px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 20px 20px 16px;
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .18);
+}
+.cc-title {
+  margin: 0 40px 8px 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.cc-banner p,
+.cc-modal p,
+.cc-embed p {
+  margin: 0 0 12px;
+  color: var(--cc-muted);
+  font-size: .9375rem;
+}
+.cc-banner a,
+.cc-modal a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* One style for every choice: equal size, weight and colour. */
+.cc-btn {
+  flex: 1 1 0;
+  min-width: 140px;
+  min-height: 44px;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: .9375rem;
+  font-weight: 600;
+  color: var(--cc-btn-fg);
+  background: var(--cc-btn-bg);
+  border: 1px solid var(--cc-btn-bg);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.cc-btn:hover { filter: brightness(1.15); }
+
+.cc-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--cc-fg);
+  background: transparent;
+  border: 1px solid var(--cc-border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cc-btn:focus-visible,
+.cc-x:focus-visible,
+.cc-banner a:focus-visible,
+.cc-modal a:focus-visible,
+.cc-cat input:focus-visible {
+  outline: 3px solid var(--cc-focus);
+  outline-offset: 2px;
+}
+
+.cc-modal {
+  position: fixed;
+  width: min(600px, calc(100% - 24px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, .25);
+  z-index: calc(var(--cc-z) + 1);
+}
+.cc-modal::backdrop { background: rgba(0, 0, 0, .45); }
+.cc-form {
+  position: relative;
+  padding: 20px;
+}
+.cc-cats { margin: 8px 0 16px; }
+.cc-cat {
+  padding: 12px 0;
+  border-top: 1px solid var(--cc-border);
+}
+.cc-cat label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 24px;
+}
+.cc-cat input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--cc-btn-bg);
+  flex: none;
+}
+.cc-cat input:disabled { cursor: not-allowed; }
+.cc-cat-title { font-weight: 600; }
+.cc-cat p { margin: 4px 0 0 32px; }
+
+.cc-embed {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 200px;
+  padding: 20px;
+  border: 1px dashed var(--cc-border);
+  border-radius: var(--cc-radius);
+}
+
+@media (max-width: 480px) {
+  .cc-banner { padding: 16px 14px 12px; }
+  .cc-btn { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-banner, .cc-modal { transition: none; animation: none; }
+}
+@media (forced-colors: active) {
+  .cc-btn, .cc-x { border: 2px solid ButtonText; }
+}
+@media print {
+  .cc-banner, .cc-modal { display: none !important; }
+}

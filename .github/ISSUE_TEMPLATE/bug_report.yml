@@ -1,0 +1,67 @@
+name: Bug or false positive
+description: A script reports something wrong, misses a problem, or crashes
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. If this is a security problem, please use the
+        Security tab instead of this form.
+
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which part
+      options:
+        - scan.mjs
+        - audit-live.mjs
+        - self-host-fonts.mjs
+        - placet-consent.js (cookie banner)
+        - SKILL.md workflow (what the agent did)
+        - A template or reference file
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, what you got instead.
+      placeholder: |
+        1. node skills/placet/scripts/scan.mjs ./site
+        2. Expected no CKE-01, because the script is blocked until consent
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest example that shows it
+      description: An HTML snippet, a public URL, or the stack (Next.js, WordPress, Astro...).
+      render: html
+
+  - type: input
+    id: version
+    attributes:
+      label: placet version
+      description: From skills/placet/SKILL.md (metadata, version) or the release you installed.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: Node version, operating system, agent
+      placeholder: "Node 22, Windows 11, Claude Code"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed personal data, keys and private URLs I did not want to share.
+          required: true

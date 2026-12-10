@@ -1,0 +1,67 @@
+<!--
+MODELLO PLACET. Footer con dati obbligatori (va in TUTTE le pagine, quindi anche in homepage).
+Scegli il blocco giusto, compila i {{SEGNAPOSTO}} solo con dati reali, cancella il resto.
+Basi: art. 35 DPR 633/1972 (P.IVA in home page), art. 2250 c.c. (società),
+art. 7 D.Lgs. 70/2003 (servizi della società dell'informazione / e-commerce).
+BOZZA: da adattare e verificare prima della pubblicazione. Nessuna garanzia di conformità (vedi DISCLAIMER.md della skill).
+-->
+
+<!-- A) Ditta individuale / libero professionista -->
+<footer class="site-footer">
+  <p>
+    {{NOME_COGNOME}}, {{NOME_ATTIVITA}} · {{INDIRIZZO}}, {{CAP}} {{CITTA}} ({{PROV}})<br>
+    P.IVA {{PARTITA_IVA}} · C.F. {{CODICE_FISCALE}}
+    <!-- Professioni regolamentate: --> · Iscritto all'{{ORDINE_O_ALBO}} di {{CITTA_ORDINE}} n. {{NUMERO_ISCRIZIONE}}
+  </p>
+  <p>
+    <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> · <a href="tel:{{TELEFONO_E164}}">{{TELEFONO}}</a> · PEC {{PEC}}
+  </p>
+  <nav aria-label="Informazioni legali">
+    <a href="/privacy-policy">Privacy policy</a> ·
+    <a href="/cookie-policy">Cookie policy</a> ·
+    <a href="#cookie-preferences" data-consent-open>Preferenze cookie</a>
+  </nav>
+</footer>
+
+<!-- B) Società (S.r.l., S.p.A., S.a.s., S.n.c.…) -->
+<footer class="site-footer">
+  <p>
+    {{RAGIONE_SOCIALE}} · Sede legale {{INDIRIZZO}}, {{CAP}} {{CITTA}} ({{PROV}})<br>
+    P.IVA e C.F. {{PARTITA_IVA}} · Registro Imprese di {{CCIAA}} n. {{NUMERO_ISCRIZIONE_RI}} · REA {{PROV}}-{{NUMERO_REA}}<br>
+    <!-- solo S.r.l./S.p.A.: capitale versato risultante dall'ultimo bilancio; "i.v." solo se interamente versato -->
+    Capitale sociale € {{CAPITALE}} i.v.
+    <!-- se applicabile --> · Società con socio unico
+    <!-- se applicabile --> · Società in liquidazione
+    <!-- se applicabile --> · Soggetta a direzione e coordinamento di {{CAPOGRUPPO}}
+  </p>
+  <p>
+    <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> · <a href="tel:{{TELEFONO_E164}}">{{TELEFONO}}</a> · PEC {{PEC}}
+  </p>
+  <nav aria-label="Informazioni legali">
+    <a href="/privacy-policy">Privacy policy</a> ·
+    <a href="/cookie-policy">Cookie policy</a> ·
+    <a href="#cookie-preferences" data-consent-open>Preferenze cookie</a> ·
+    <!-- e-commerce: --> <a href="/termini-e-condizioni">Condizioni di vendita</a> ·
+    <!-- e-commerce: --> <a href="/recesso">Recedere dal contratto qui</a> ·
+    <!-- se soggetti all'EAA: --> <a href="/accessibilita">Accessibilità</a>
+  </nav>
+</footer>
+
+<!--
+JSON-LD consigliato in <head> (aiuta Google a collegare l'attività ai dati legali):
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "{{NOME_ATTIVITA}}",
+  "legalName": "{{RAGIONE_SOCIALE}}",
+  "vatID": "IT{{PARTITA_IVA}}",
+  "url": "https://{{DOMINIO}}/",
+  "logo": "https://{{DOMINIO}}/logo.png",
+  "email": "{{EMAIL}}",
+  "telephone": "{{TELEFONO_E164}}",
+  "address": { "@type": "PostalAddress", "streetAddress": "{{INDIRIZZO}}", "postalCode": "{{CAP}}", "addressLocality": "{{CITTA}}", "addressRegion": "{{PROV}}", "addressCountry": "IT" },
+  "sameAs": ["{{URL_PROFILO_SOCIAL}}"]
+}
+</script>
+-->

@@ -1,0 +1,88 @@
+<!--
+MODELLO PLACET. Pagina "Recesso" con FUNZIONE DI RECESSO ONLINE (art. 54-bis Codice del Consumo,
+introdotto dal D.Lgs. 209/2025; obbligatoria per i contratti conclusi dal 19 giugno 2026).
+
+Requisiti della norma, da rispettare tutti:
+1. Link/pulsante con la dicitura "recedere dal contratto qui" (o equivalente altrettanto inequivocabile),
+   ben visibile, facilmente accessibile e disponibile per TUTTO il periodo di recesso
+   (mettilo nel footer, nell'area "I miei ordini" e nelle e-mail d'ordine).
+2. Il consumatore fornisce o conferma: nome, dati che identificano il contratto, mezzo elettronico
+   su cui ricevere la conferma.
+3. Pulsante finale "conferma recesso" (o equivalente inequivocabile).
+4. Il venditore invia SENZA RITARDO una conferma di ricevimento su supporto durevole (es. e-mail)
+   con il contenuto della dichiarazione e data e ora di invio. => da implementare lato server.
+5. Nelle informazioni precontrattuali (art. 49) indica che la funzione esiste e dove si trova.
+Niente login obbligatorio, niente domande sul motivo come campo obbligatorio, niente passaggi inutili.
+L'endpoint /api/recesso è un esempio: collegalo al backend/e-commerce in uso.
+BOZZA: da adattare e verificare prima della pubblicazione. Nessuna garanzia di conformità (vedi DISCLAIMER.md della skill).
+-->
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recesso | {{NOME_ATTIVITA}}</title>
+  <meta name="description" content="Come esercitare il diritto di recesso entro 14 giorni: modulo online e modulo tipo.">
+</head>
+<body>
+<main>
+  <h1>Diritto di recesso</h1>
+
+  <p>Se sei un consumatore puoi recedere da un acquisto fatto su questo sito <strong>entro 14 giorni</strong>, senza dare spiegazioni e senza penali. Il termine decorre dal giorno in cui ricevi il bene (per i servizi: dalla conclusione del contratto).</p>
+
+  <h2 id="recedi">Recedere dal contratto qui</h2>
+  <form action="/api/recesso" method="post" novalidate>
+    <p>
+      <label for="r-nome">Nome e cognome</label>
+      <input id="r-nome" name="nome" type="text" autocomplete="name" required aria-describedby="r-nome-err">
+      <span id="r-nome-err" class="field-error" hidden>Inserisci nome e cognome.</span>
+    </p>
+    <p>
+      <label for="r-ordine">Numero d'ordine o altro dato che identifica il contratto</label>
+      <input id="r-ordine" name="ordine" type="text" required aria-describedby="r-ordine-hint r-ordine-err">
+      <span id="r-ordine-hint">Lo trovi nell'e-mail di conferma dell'ordine.</span>
+      <span id="r-ordine-err" class="field-error" hidden>Inserisci il numero d'ordine.</span>
+    </p>
+    <p>
+      <label for="r-email">E-mail su cui ricevere la conferma del recesso</label>
+      <input id="r-email" name="email" type="email" autocomplete="email" required aria-describedby="r-email-err">
+      <span id="r-email-err" class="field-error" hidden>Inserisci un indirizzo e-mail valido.</span>
+    </p>
+    <p>
+      <label for="r-prodotti">Prodotti da restituire (facoltativo, se non è l'intero ordine)</label>
+      <textarea id="r-prodotti" name="prodotti" rows="3"></textarea>
+    </p>
+    <p><small>Usiamo questi dati solo per gestire il recesso. <a href="/privacy-policy">Informativa privacy</a>.</small></p>
+    <button type="submit">Conferma recesso</button>
+  </form>
+  <p>Riceverai subito un'e-mail con il testo della tua dichiarazione, la data e l'ora di invio.</p>
+
+  <h2>Cosa succede dopo</h2>
+  <ul>
+    <li>Restituisci i beni entro 14 giorni dalla comunicazione del recesso a: {{INDIRIZZO_RESI}}.</li>
+    <li>Costi di restituzione: {{A_CARICO_DEL_CONSUMATORE_O_DEL_VENDITORE}}.</li>
+    <li>Ti rimborsiamo tutti i pagamenti ricevuti, comprese le spese di consegna standard, entro 14 giorni dal giorno in cui siamo informati del recesso, con lo stesso mezzo di pagamento che hai usato. Possiamo trattenere il rimborso finché non riceviamo i beni o la prova della spedizione.</li>
+    <li>Rispondi solo della diminuzione di valore dovuta a una manipolazione diversa da quella necessaria per verificare natura, caratteristiche e funzionamento dei beni.</li>
+  </ul>
+
+  <h2>Quando il recesso non si applica</h2>
+  <p>{{ELENCA_SOLO_LE_ESCLUSIONI_DELL_ART_59_PERTINENTI, es. beni confezionati su misura o personalizzati; beni deperibili; beni sigillati aperti per motivi igienici; contenuti digitali con esecuzione iniziata con il tuo consenso espresso.}}</p>
+
+  <h2>In alternativa: modulo tipo di recesso</h2>
+  <p>Puoi anche inviare una qualsiasi dichiarazione esplicita, oppure questo modulo (Allegato I, parte B, Codice del Consumo), a {{EMAIL}} o {{INDIRIZZO}}:</p>
+  <blockquote>
+    <p>— Destinatario: {{RAGIONE_SOCIALE}}, {{INDIRIZZO}}, {{EMAIL}}<br>
+    — Con la presente io/noi (*) notifichiamo il recesso dal mio/nostro (*) contratto di vendita dei seguenti beni/servizi (*)<br>
+    — Ordinato il (*)/ricevuto il (*)<br>
+    — Nome del/dei consumatore(i)<br>
+    — Indirizzo del/dei consumatore(i)<br>
+    — Firma del/dei consumatore(i) (solo se il presente modulo è notificato in versione cartacea)<br>
+    — Data<br>
+    (*) Cancellare la dicitura inutile.</p>
+  </blockquote>
+
+  <h2>Garanzia legale</h2>
+  <p>Indipendentemente dal recesso, per i beni hai diritto alla garanzia legale di conformità di 2 anni dalla consegna (artt. 128 e ss. Codice del Consumo).</p>
+</main>
+</body>
+</html>

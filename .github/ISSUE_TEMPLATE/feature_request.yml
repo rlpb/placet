@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest a check, a fix or a stack placet should handle
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem do you see on real sites
+      description: Describe the situation, not the solution you have in mind.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like placet to do
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Rule or official source, if this is about a legal requirement
+      description: Statute, guideline or decision, with a link to Normattiva, EUR-Lex, the Garante, AgID or similar.
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This does not ask placet to state that a site is compliant, legal or safe.
+          required: true

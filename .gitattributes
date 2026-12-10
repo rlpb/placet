@@ -1,0 +1,8 @@
+# Normalise everything to LF in the repository. The scripts and the shell
+# steps in the workflows break on CRLF.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.woff2 binary

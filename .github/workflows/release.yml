@@ -1,0 +1,108 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to package"
+        required: true
+
+# Read-only by default. Only the job that publishes is granted more, below.
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  # The same scans the push workflow runs, on the commit about to be published.
+  # A gate that publishes has to clear the bar the gate that does not already
+  # clears, or the bar is decorative.
+  guards:
+    uses: ./.github/workflows/guards.yml
+    with:
+      ref: ${{ github.event.inputs.tag || github.ref_name }}
+      # Same exclusions as ci.yml, for the same reason: Italian text is part of
+      # what placet ships.
+      language-excludes: "--exclude-dir=templates --exclude-dir=consent --exclude-dir=references --exclude=SKILL.md --exclude=scan.mjs --exclude=audit-live.mjs --exclude=DISCLAIMER.md"
+
+  verify:
+    name: tests and version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref_name }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+
+      # A tag that disagrees with package.json and SKILL.md publishes a zip
+      # that reports one version and is downloaded as another.
+      - name: Tag matches package.json and SKILL.md
+        shell: bash
+        run: |
+          declared="v$(node -p "require('./package.json').version")"
+          skill="v$(sed -n 's/^  version: "\(.*\)"$/\1/p' skills/placet/SKILL.md)"
+          if [ "$declared" != "$TAG" ] || [ "$skill" != "$TAG" ]; then
+            echo "::error::package.json says $declared, SKILL.md says $skill, the tag is $TAG"
+            exit 1
+          fi
+          echo "$declared matches the tag"
+
+  publish:
+    name: zip and publish
+    needs: [guards, verify]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      # For the build-provenance attestation on the zip.
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref_name }}
+
+      # The skill folder at the top level of the zip, which is the layout the
+      # Claude apps expect when a skill is uploaded.
+      - name: Package the skill
+        run: |
+          cd skills
+          zip -r -X ../placet-skill.zip placet
+          cd ..
+          sha256sum placet-skill.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Attest where the zip was built
+        uses: actions/attest@v4
+        with:
+          subject-path: placet-skill.zip
+
+      # A release made from the website fires this same tag event, so the
+      # workflow attaches to an existing release instead of failing on it.
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" placet-skill.zip SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" placet-skill.zip SHA256SUMS.txt --title "placet ${TAG#v}" --notes-file - <<EOF
+          See [CHANGELOG.md](https://github.com/${GITHUB_REPOSITORY}/blob/${TAG}/CHANGELOG.md).
+
+          Install with any agent: \`npx skills add ${GITHUB_REPOSITORY}\`. Claude apps: upload \`placet-skill.zip\`.
+
+          placet is an aid, not legal advice or a guarantee of compliance. See DISCLAIMER.md.
+          EOF
+          fi

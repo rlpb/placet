@@ -1,0 +1,20 @@
+{
+  "name": "placet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent skill that checks and fixes websites against EU and Italian rules on privacy, cookies, consumer law, accessibility, security and SEO. A support tool, not legal advice.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "scan": "node skills/placet/scripts/scan.mjs",
+    "audit": "node skills/placet/scripts/audit-live.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.50.0"
+  }
+}

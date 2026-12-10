@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "placet",
+  "owner": { "name": "rlpb" },
+  "description": "Checks and fixes websites against EU and Italian rules on privacy, cookies, consumer law, accessibility, security and SEO.",
+  "plugins": [
+    {
+      "name": "placet",
+      "source": "./",
+      "description": "Audits and fixes websites for GDPR, Garante cookie rules, Italian business data, consumer law, accessibility (EAA), security, AI Act and SEO.",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/rlpb/placet",
+      "repository": "https://github.com/rlpb/placet",
+      "keywords": ["gdpr", "cookie", "privacy", "compliance", "italy", "accessibility", "seo", "security", "website"],
+      "category": "web",
+      "strict": false,
+      "skills": ["./skills/placet"]
+    }
+  ]
+}

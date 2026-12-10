@@ -1,0 +1,27 @@
+<!--
+MODELLO PLACET. Pagina 404 utile. Il server deve rispondere con status HTTP 404 (non 200):
+audit-live.mjs lo verifica (LIVE-09). Netlify/Vercel/Cloudflare Pages usano 404.html automaticamente;
+Apache: "ErrorDocument 404 /404.html"; nginx: "error_page 404 /404.html;".
+-->
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagina non trovata | {{NOME_SITO}}</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Questa pagina non esiste (più)</h1>
+    <p>Il link potrebbe essere vecchio o contenere un errore di battitura. Ecco da dove ripartire:</p>
+    <ul>
+      <li><a href="/">Home page</a></li>
+      <li><a href="/{{PAGINA_PRINCIPALE}}">{{NOME_PAGINA_PRINCIPALE}}</a></li>
+      <li><a href="/contatti">Contattaci</a>: ti aiutiamo noi.</li>
+    </ul>
+    <!-- Se il sito ha una ricerca interna, aggiungi qui il campo di ricerca (con <label>). -->
+  </main>
+</body>
+</html>

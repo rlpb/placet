@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consent test page</title>
+  <link rel="stylesheet" href="/placet-consent.css">
+  <script>window.placetConsentConfig = { policyUrl: '/cookie-policy', version: new URLSearchParams(location.search).get('v') || '1' };</script>
+  <script src="/placet-consent.js" defer></script>
+  <script type="text/plain" data-consent="analytics">window.analyticsRan = (window.analyticsRan || 0) + 1; document.cookie = '_ga=GA1.1.1.1; path=/';</script>
+  <script type="text/plain" data-consent="marketing">window.marketingRan = true;</script>
+  <script type="text/plain" data-consent="analytics" src="/tracker.js"></script>
+</head>
+<body>
+  <h1>Test</h1>
+  <iframe data-consent="media" data-provider="Video di prova" data-src="/embed.html" title="Video" width="320" height="180"></iframe>
+  <footer><a href="#cookie-preferences" data-consent-open>Preferenze cookie</a></footer>
+</body>
+</html>

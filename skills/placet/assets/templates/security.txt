@@ -1,0 +1,7 @@
+# Place at https://<your-domain>/.well-known/security.txt  (RFC 9116)
+# Expires is REQUIRED and must be less than a year ahead: renew it every year.
+Contact: mailto:{{EMAIL_SICUREZZA}}
+Expires: {{DATA_ISO_ENTRO_UN_ANNO_ES_2027-12-31T23:00:00.000Z}}
+Preferred-Languages: it, en
+Canonical: https://{{DOMINIO}}/.well-known/security.txt
+Policy: https://{{DOMINIO}}/privacy-policy

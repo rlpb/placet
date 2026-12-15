@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero.jpg" alt="placet: un foglio di carta di cotone con un timbro rosso e il titolo del progetto" width="820">
+<img src="docs/hero.jpg" alt="placet, controlla e corregge i siti: legge, privacy, sicurezza, accessibilità, SEO. Illustrazione piatta di una finestra del browser con un grande segno di spunta verde, un lucchetto e un cookie" width="820">
 
 # placet
 

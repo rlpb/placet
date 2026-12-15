@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/hero.jpg" alt="placet: a sheet of cotton paper with a red stamp, and the project title" width="820">
+<img src="docs/hero.jpg" alt="placet, checks and fixes websites: law, privacy, security, accessibility, SEO. A flat illustration of a browser window with a large green check mark, a padlock and a cookie" width="820">
 
 # placet
 

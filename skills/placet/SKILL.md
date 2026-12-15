@@ -4,7 +4,7 @@ description: Audits and fixes websites, especially ones built with AI or by non-
 license: Apache-2.0. Complete terms in LICENSE.txt and DISCLAIMER.md
 compatibility: Works with any agent that can read files. Scripts need Node.js 22+; audit-live.mjs also needs Playwright (npm i -D playwright) and optionally axe-core.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   last-verified: "2026-12-15"
   jurisdiction: "EU + Italy"
 ---
@@ -18,7 +18,7 @@ It is a support tool, **not legal advice and not a guarantee of compliance** (se
 ## Golden rules
 
 1. **Never invent facts.** P.IVA, company name, address, REA, PEC, DPO, prices, guarantees, certifications: use `{{PLACEHOLDERS}}` until the owner provides them, and list them under "Dati da fornire" in the report.
-2. **Ask before changing the site.** The site may already be finished and online. Before you create a page, change the text, layout or design of an existing page, add, remove or change links or menu items, or edit any file, explain to the user in plain, non-technical words what you would change, where, and why, and wait for a clear yes. Put everything in one short numbered list they can approve whole or item by item ("all", "only 1 and 3", "none"); say for each item whether visitors will see a difference. Apply only what was approved. Without an answer, change nothing: deliver the report and the proposal.
+2. **Ask before changing the site.** The site may already be finished and online. Before you create a page, change the text, layout or design of an existing page, add, remove or change links or menu items, or edit any file, explain to the user in plain, non-technical words what you would change, where, and why, and wait for a clear yes. Put everything in one short numbered list they can approve whole or item by item ("all", "only 1 and 3", "none"); say for each item whether visitors will see a difference. Apply only what was approved. Without an answer, change nothing: deliver the report and the proposal. `PLACET-REPORT.md` is the only file you may write without asking.
 3. **Write legal texts from the real data map** (what the code and the live audit show), never copy another site's policy.
 4. **Remove or self-host before asking consent.** The best cookie banner is the one you don't need. Order: remove → self-host → load on click → consent-gate.
 5. **Nothing non-essential runs before consent.** Prove it with `audit-live.mjs`, don't assume it.

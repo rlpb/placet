@@ -13,6 +13,5 @@ browser check runs Playwright (Apache 2.0) and axe-core (MPL 2.0), which are
 separate programs installed by the user and are not distributed as part of
 this product.
 
-The photograph behind the title in docs/hero.jpg and docs/social-preview.jpg
-was generated with Google Gemini and edited by rlpb; the title was set over it
-separately.
+The illustration in docs/hero.jpg and docs/social-preview.jpg, title
+included, was generated with Google Gemini and cropped to size by rlpb.

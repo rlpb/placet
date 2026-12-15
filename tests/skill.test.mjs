@@ -97,3 +97,9 @@ test('every file that states the version states the same one', () => {
   for (const v of [lock.version, lock.packages[''].version, ...plugin, skill, ...scripts]) assert.equal(v, pkg);
   assert.match(read(ROOT, 'CHANGELOG.md'), new RegExp(`^## \\[${pkg.replace(/\./g, '\\.')}\\] - \\d{4}-\\d{2}-\\d{2}$`, 'm'));
 });
+
+test('SKILL.md makes the agent ask before it changes a site, and the workflow follows it', () => {
+  assert.match(md, /\*\*Ask before changing the site\.\*\*/);
+  assert.match(md, /### 4\. Fix what was approved/);
+  assert.match(md, /no changes without their approval/);
+});

@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-15
+
+### Changed
+- The agent asks before it changes a site. It lists, in plain words, every page it would add and every change to existing pages, text, links, design or files, with the reason and whether visitors will see it, and applies only what the user approves. Without an answer it stops at the report. Building a new site starts with a short message about the extra pages it will add.
+
 ## [1.1.0] - 2026-12-15
 
 ### Added
@@ -32,6 +37,7 @@ All notable changes to this project are documented here. The format follows
 - Security header configs for Netlify/Cloudflare Pages, Vercel, nginx, Apache, Next.js.
 - 17 reference guides with official sources verified on 2026-12-10.
 
-[Unreleased]: https://github.com/rlpb/placet/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/rlpb/placet/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/rlpb/placet/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/rlpb/placet/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/rlpb/placet/releases/tag/v1.0.0

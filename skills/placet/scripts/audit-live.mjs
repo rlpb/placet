@@ -22,7 +22,7 @@ import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const argv = process.argv.slice(2);
 if (!argv.length || argv.includes('--help') || argv.includes('-h')) {
   console.log(`placet audit-live ${VERSION}

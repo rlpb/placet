@@ -4,7 +4,7 @@ description: Audits and fixes websites, especially ones built with AI or by non-
 license: Apache-2.0. Complete terms in LICENSE.txt and DISCLAIMER.md
 compatibility: Works with any agent that can read files. Scripts need Node.js 22+; audit-live.mjs also needs Playwright (npm i -D playwright) and optionally axe-core.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   last-verified: "2026-12-15"
   jurisdiction: "EU + Italy"
 ---
@@ -18,14 +18,15 @@ It is a support tool, **not legal advice and not a guarantee of compliance** (se
 ## Golden rules
 
 1. **Never invent facts.** P.IVA, company name, address, REA, PEC, DPO, prices, guarantees, certifications: use `{{PLACEHOLDERS}}` until the owner provides them, and list them under "Dati da fornire" in the report.
-2. **Write legal texts from the real data map** (what the code and the live audit show), never copy another site's policy.
-3. **Remove or self-host before asking consent.** The best cookie banner is the one you don't need. Order: remove → self-host → load on click → consent-gate.
-4. **Nothing non-essential runs before consent.** Prove it with `audit-live.mjs`, don't assume it.
-5. **No dark patterns** in anything you build: equal Accept/Reject, no pre-ticked boxes, no fake urgency, no confirmshaming.
-6. **Don't break the site.** Small, reviewable changes; run the build/tests after each group; keep the design intact.
-7. **Dates matter.** Rules below are verified as of `last-verified`. If more than 12 months have passed, re-check the items marked ⏱ in `references/sources.md` with a web search when available, and say what you could not verify.
-8. Reply to the user **in their language**; legal texts for Italian sites in Italian.
-9. **No generic AI filler** in anything you write or design for the site (see "Writing and visuals").
+2. **Ask before changing the site.** The site may already be finished and online. Before you create a page, change the text, layout or design of an existing page, add, remove or change links or menu items, or edit any file, explain to the user in plain, non-technical words what you would change, where, and why, and wait for a clear yes. Put everything in one short numbered list they can approve whole or item by item ("all", "only 1 and 3", "none"); say for each item whether visitors will see a difference. Apply only what was approved. Without an answer, change nothing: deliver the report and the proposal.
+3. **Write legal texts from the real data map** (what the code and the live audit show), never copy another site's policy.
+4. **Remove or self-host before asking consent.** The best cookie banner is the one you don't need. Order: remove → self-host → load on click → consent-gate.
+5. **Nothing non-essential runs before consent.** Prove it with `audit-live.mjs`, don't assume it.
+6. **No dark patterns** in anything you build: equal Accept/Reject, no pre-ticked boxes, no fake urgency, no confirmshaming.
+7. **Don't break the site.** Small, reviewable changes; run the build/tests after each group; keep the design, structure and existing pages intact unless the user approved a change.
+8. **Dates matter.** Rules below are verified as of `last-verified`. If more than 12 months have passed, re-check the items marked ⏱ in `references/sources.md` with a web search when available, and say what you could not verify.
+9. Reply to the user **in their language**; legal texts for Italian sites in Italian.
+10. **No generic AI filler** in anything you write or design for the site (see "Writing and visuals").
 
 ## Workflow
 
@@ -40,7 +41,7 @@ Infer from the code; ask the user **one compact message** only for what cannot b
 - Micro-enterprise (< 10 people and ≤ €2M turnover)? (EAA exemption)
 - Newsletter, user accounts, AI chatbot, audience under 14?
 - Production URL (for the live audit) and hosting.
-If the user is not available, proceed with the safest assumptions, use placeholders, and state the assumptions at the top of the report.
+If the user is not available, run the audit with the safest assumptions, state them at the top of the report, and stop there: no changes without their approval (golden rule 2).
 
 ### 2. Audit
 ```bash
@@ -52,9 +53,18 @@ Run the live audit against a local dev/preview server (`npm run dev`, `npx serve
 If the user asked only for an audit: stop here and deliver the report (step 6).
 
 ### 3. Plan
-Group findings into: **P0** (fix now), **P1**, **P2**, **manual** (needs owner data or decisions). Skip checks that don't apply to the profile and say why. Show the plan briefly if changes are large; otherwise proceed.
+Group findings into: **P0** (fix now), **P1**, **P2**, **manual** (needs owner data or decisions). Skip checks that don't apply to the profile and say why.
 
-### 4. Fix, in this order
+Then ask for permission before touching anything (golden rule 2). Write the plan for a site owner who is not technical, one line per change: what will change, where, why it matters, and whether visitors will see it. For example:
+```
+1. Carico i caratteri del sito dal tuo server invece che da Google: il sito resta identico, ma non manda più dati a Google prima del consenso.
+2. Aggiungo la pagina "Cookie policy" e il link nel footer: è obbligatoria perché usi Google Analytics.
+3. Cambio il testo del link "clicca qui" in home in "Scopri i nostri servizi": aiuta Google e chi usa un lettore di schermo.
+Posso procedere con tutto, solo con alcuni punti (dimmi quali) o con nessuno?
+```
+Apply only what the user approves; list the rest under "Still open" in the report. If new findings need further changes later, ask again.
+
+### 4. Fix what was approved, in this order
 Read the referenced file **before** fixing each area (they contain the exact rules and snippets).
 
 | # | Area | Do | Reference |
@@ -96,7 +106,7 @@ Texts and graphics you produce for the site must read as written by the business
 - Keep the owner's design and tone; improve it, don't replace it with a template look.
 
 ## Building a new site? Apply these defaults from the first commit
-When this skill is active while creating a site, don't wait for an audit. Build it this way from the start:
+When the user asks you to build a new site, these defaults are part of building it, so don't wait for an audit. Before you start, tell them in one short message which pages and elements you will add beyond what they asked (privacy and cookie pages, footer data, 404…) and why, and go ahead once they agree:
 - `<html lang>`, viewport without zoom lock, one `<h1>`, semantic landmarks, visible focus styles, contrast ≥ 4.5:1, labels on every field, alt text, skip link.
 - Fonts self-hosted (or system fonts); no CDN links; no third-party embeds without facade; no analytics unless requested, and then gated with `placet-consent`.
 - Shared footer with identity data placeholders + links: Privacy policy · Cookie policy · Preferenze cookie (+ Condizioni di vendita · Recedere dal contratto qui · Accessibilità for shops).

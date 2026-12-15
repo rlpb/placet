@@ -113,10 +113,14 @@ Both checks exit with code 2 when they find blocking issues, so they can run in 
    can't find in the code: the real P.IVA, whether it sells online, the size of
    the business.
 2. Runs both checks.
-3. Fixes in this order: requests to other sites, consent, business data and
-   legal pages, consumer rules, AI, security, accessibility, SEO and performance.
-4. Runs the checks again and the project's build.
-5. Writes `PLACET-REPORT.md`: what changed, what needs the owner's data or
+3. Asks before changing anything. It lists, in plain words, what it would
+   change and why: a new page, different text, a new link, or a fix visitors
+   won't notice. You answer all, some or none, and it applies only that.
+4. Fixes what you approved in this order: requests to other sites, consent,
+   business data and legal pages, consumer rules, AI, security, accessibility,
+   SEO and performance.
+5. Runs the checks again and the project's build.
+6. Writes `PLACET-REPORT.md`: what changed, what needs the owner's data or
    decisions, what is still open.
 
 It never invents legal or business data. Where data is missing it leaves a
@@ -160,9 +164,10 @@ accessibility, AI Act) apply across the EU. The Italian ones, such as the
 business data, the withdrawal button and the Garante's guidelines, do not, and
 other countries' national rules are not covered yet.
 
-**Will it break my site?** It changes code, so it can. It works on your project
-the way any coding agent does: review the diff, then run the build and the
-checks again before publishing.
+**Will it break my site?** It is built not to. It works on a finished site
+without redesigning it, and it asks before it adds a page or changes pages,
+text, links or design. It still changes code, so review the diff, then run the
+build and the checks again before publishing.
 
 **Does it send my code anywhere?** The scripts don't. Your agent sees the code
 as it always does; placet adds nothing to that.

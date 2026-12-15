@@ -115,10 +115,15 @@ si possono usare nella CI.
 1. Riconosce la tecnologia e il tipo di attività, e chiede solo quello che non
    trova nel codice: la P.IVA reale, se vende online, la dimensione dell'impresa.
 2. Esegue i due controlli.
-3. Corregge in quest'ordine: richieste ad altri siti, consenso, dati aziendali e
-   pagine legali, Codice del Consumo, AI, sicurezza, accessibilità, SEO e prestazioni.
-4. Ripete i controlli e la build del progetto.
-5. Scrive `PLACET-REPORT.md` con cosa è cambiato, cosa richiede dati o decisioni
+3. Chiede prima di cambiare qualsiasi cosa. Elenca, in parole semplici, cosa
+   cambierebbe e perché: una pagina nuova, un testo diverso, un link nuovo o una
+   correzione che i visitatori non noteranno. Rispondi tutto, solo alcuni punti
+   o niente, e applica solo quelli.
+4. Corregge ciò che hai approvato in quest'ordine: richieste ad altri siti,
+   consenso, dati aziendali e pagine legali, Codice del Consumo, AI, sicurezza,
+   accessibilità, SEO e prestazioni.
+5. Ripete i controlli e la build del progetto.
+6. Scrive `PLACET-REPORT.md` con cosa è cambiato, cosa richiede dati o decisioni
    del titolare e cosa resta aperto.
 
 Non inventa mai dati legali o aziendali. Dove mancano lascia un segnaposto e lo
@@ -162,9 +167,10 @@ consumatori, accessibilità, AI Act) valgono in tutta l'UE. Quelle italiane, com
 i dati aziendali, il pulsante di recesso e le linee guida del Garante, no, e le
 norme nazionali degli altri Paesi non sono ancora coperte.
 
-**Può rompere il sito?** Modifica il codice, quindi sì, può. Lavora sul progetto
-come qualsiasi agente di programmazione: controlla le modifiche, poi rilancia la
-build e i controlli prima di pubblicare.
+**Può rompere il sito?** È fatto per non farlo. Lavora anche su un sito già finito
+senza stravolgerlo, e chiede prima di aggiungere una pagina o di cambiare pagine,
+testi, link o grafica. Modifica comunque il codice, quindi controlla le modifiche,
+poi rilancia la build e i controlli prima di pubblicare.
 
 **Manda il mio codice da qualche parte?** Gli script no. L'agente vede il codice
 come fa sempre; placet non aggiunge nulla.

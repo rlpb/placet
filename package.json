@@ -1,6 +1,6 @@
 {
   "name": "placet",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Agent skill that checks and fixes websites against EU and Italian rules on privacy, cookies, consumer law, accessibility, security and SEO. A support tool, not legal advice.",
   "type": "module",

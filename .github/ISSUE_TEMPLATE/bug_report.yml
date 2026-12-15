@@ -46,7 +46,7 @@ body:
     attributes:
       label: placet version
       description: From skills/placet/SKILL.md (metadata, version) or the release you installed.
-      placeholder: "1.0.0"
+      placeholder: "1.1.0"
     validations:
       required: true
 

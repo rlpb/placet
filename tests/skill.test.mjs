@@ -86,3 +86,14 @@ test('scripts have no runtime dependencies besides optional Playwright/axe', () 
     for (const m of src.matchAll(/from '([^']+)'/g)) assert.ok(m[1].startsWith('node:'), `${f} imports ${m[1]}`);
   }
 });
+
+test('every file that states the version states the same one', () => {
+  const read = (...p) => fs.readFileSync(path.join(...p), 'utf8');
+  const pkg = JSON.parse(read(ROOT, 'package.json')).version;
+  const lock = JSON.parse(read(ROOT, 'package-lock.json'));
+  const plugin = JSON.parse(read(ROOT, '.claude-plugin', 'marketplace.json')).plugins.map((p) => p.version);
+  const skill = md.match(/^ {2}version: "(.*)"$/m)[1];
+  const scripts = ['scan.mjs', 'audit-live.mjs'].map((f) => read(SKILL, 'scripts', f).match(/const VERSION = '(.*)';/)[1]);
+  for (const v of [lock.version, lock.packages[''].version, ...plugin, skill, ...scripts]) assert.equal(v, pkg);
+  assert.match(read(ROOT, 'CHANGELOG.md'), new RegExp(`^## \\[${pkg.replace(/\./g, '\\.')}\\] - \\d{4}-\\d{2}-\\d{2}$`, 'm'));
+});

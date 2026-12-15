@@ -60,3 +60,15 @@ test('React/Next app: tracking SDKs imported from npm are caught, facades are no
   assert.ok(!got.some((g) => /lite-youtube/.test(g)), 'lite-youtube facade is fine');
   assert.ok(!report.findings.some((f) => f.id === 'A11Y-05'), 'dynamic button text is not an empty button');
 });
+
+test('internal links: orphan pages and generic anchor text, with relative and clean URLs resolved', () => {
+  const { report } = scan(path.join(FIX, 'links-site'));
+  const got = report.findings.filter((f) => ['SEO-17', 'SEO-18'].includes(f.id)).map((f) => `${f.id} ${f.file}`);
+  assert.deepEqual(got.sort(), ['SEO-17 orfana.html', 'SEO-18 servizi/index.html']);
+});
+
+test('bad site: orphan page and "clicca qui" link are reported', () => {
+  const { report } = scan(path.join(FIX, 'bad-site'));
+  assert.ok(report.findings.some((f) => f.id === 'SEO-17' && f.file === 'vecchia-offerta.html'));
+  assert.ok(report.findings.some((f) => f.id === 'SEO-18' && /clicca qui/.test(f.evidence)));
+});

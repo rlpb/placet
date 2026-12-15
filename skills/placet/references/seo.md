@@ -44,11 +44,38 @@ JSON-LD in `<head>`; valid JSON (`scan.mjs` parses it); content must match what 
 Google indexes the mobile version. Viewport meta, responsive layout, readable text without zoom (≥ 16 px body), tap targets ≥ 24 px, no intrusive interstitials covering the content on arrival (cookie banners required by law are fine).
 
 ## Content and structure
-- One clear topic per page, answering the query in the first lines; descriptive URLs (`/consulenza-paghe-roma/`), internal links with meaningful anchor text, breadcrumb.
+- One clear topic per page, answering the query in the first lines; descriptive URLs (`/consulenza-paghe-roma/`), breadcrumb.
 - Images: descriptive file names, `alt`, modern formats (see `performance.md`).
 - Language/region: `lang`, and `hreflang` (with `x-default`) only for real translated versions.
-- Local businesses: Google Business Profile with identical NAP, category, hours, photos; reviews collected honestly (`consumer-ecommerce.md#reviews`).
 - E-E-A-T signals: real author/company information, contacts, credentials, dated and updated content. Thin AI-generated pages en masse are "scaled content abuse" for Google: each page must add real value.
+
+<a id="intent"></a>
+## Pages for people ready to act (M-SEO-2)
+Small sites win on queries with a clear need, not on broad topics. Give each service or product its own page answering what a buyer actually types: the service and the place ("idraulico Roma Monteverde"), the price ("quanto costa…"), a comparison ("X o Y"), the best option for a need. "Vicino a me" searches are matched through Google Business Profile and the address on the page, not by writing the phrase. Put the answer, price range, area served and a way to act in the first screen. After launch, Search Console shows the real queries (`search-console-playbook.md`). Never invent prices or claims to match a query.
+
+<a id="internal-links"></a>
+## Internal links (SEO-17, SEO-18)
+- Every page meant to rank gets links from related pages and, if it matters, from the menu or footer. A page that nothing links to (an orphan) is found late or never. `scan.mjs` reports orphans in plain-HTML projects; with a framework or CMS, check menus, related-page blocks and the sitemap.
+- Link text says where the link goes ("consulenza paghe per ristoranti"), not "clicca qui" or "scopri di più": it helps search engines and screen readers alike (WCAG 2.4.4). Vary the wording naturally from page to page instead of repeating one exact keyword everywhere.
+- Evidence, correlation only: Zyppy's study of 23 million internal links on 1,800 sites (2022) found that pages with 40-44 internal links got about four times the Google clicks of pages with 0-4, that the gain stopped and reversed past about 45-50 links, and that more varied anchor text went with more clicks; Zyppy later added that very high anchor variety seemed to hurt some sites. Read it as "link important pages well", not as a number to hit.
+- Breadcrumbs and "related services" blocks are the cheapest way to do it.
+
+<a id="focus"></a>
+## Topical focus (M-SEO-3)
+Keep the site about what the business does. Google's internal API documentation leaked in 2024 lists site-level attributes called `siteFocusScore` and `siteRadius` (how focused a site is on one topic, how far each page strays from it); Google has never said how they are weighted. The practical reading matches Google's own guidance on helpful content: organise pages in clusters around the core services (a hub page linking to detail pages and back), skip off-topic posts written only for traffic, and improve or merge thin pages rather than adding more.
+
+<a id="links"></a>
+## Links from other sites (M-SEO-4)
+- Good links come from sites with the same audience: partners and suppliers you really work with, trade associations and professional registers, local press, events and sponsorships (marked `rel="sponsored"`), customers' sites.
+- Google's spam policies treat as link spam: buying or selling links, excessive link exchanges ("link to me and I'll link to you") and partner pages made only for cross-linking, automated link building, links required by contract, keyword-stuffed links in guest posts and comments. Never set these up. Mark paid links you publish `rel="sponsored"` and user-generated links `rel="ugc"`.
+- Local businesses: Google Business Profile, Bing Places for Business (bing.com/forbusiness; it also feeds Copilot) and Apple Business (which replaced Apple Business Connect in April 2026, for Apple Maps and Siri), each with the same name, address and phone as the site footer, category, hours and real photos; reviews collected honestly (`consumer-ecommerce.md#reviews`).
+
+<a id="ai-answers"></a>
+## Visibility in AI answers (M-SEO-5)
+- Assistants (ChatGPT, Gemini, Copilot, Perplexity, Google AI Overviews and AI Mode) draw on search indexes, so everything above comes first. Bing Webmaster Tools matters because several assistants rely on Bing.
+- They also repeat what others say about the business: reviews on independent platforms, local press, directories, forums and communities such as Reddit. Taking part openly (answering real questions, saying you are the business) helps; fake reviews or planted posts are unfair commercial practices (`consumer-ecommerce.md#reviews`) and break those platforms' rules.
+- State facts plainly on the page (who, where, price, timing, what is included) so an answer can quote them correctly.
+- Measure it: referrals from chatgpt.com, perplexity.ai, gemini.google.com and copilot.microsoft.com in the site's analytics. They are few but can convert well: Ahrefs reported in June 2025 that AI search brought 0.5% of its visitors and 12.1% of its sign-ups (one site's data, not a benchmark).
 
 <a id="tools"></a>
 ## Tools (M-SEO-1)

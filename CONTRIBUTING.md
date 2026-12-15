@@ -39,7 +39,12 @@ the banner.
 
 CI also runs the checks shared by all my repositories (`guards.yml`): no
 credentials, no personal paths, English outside the files that are Italian on
-purpose, and one commit identity. They run again on the tagged commit before a
-release is published.
+purpose, and one commit identity. They run again on the commit to be released
+before a release is published.
+
+To release, raise the version in `package.json`, `package-lock.json`,
+`.claude-plugin/marketplace.json`, `SKILL.md` and the scripts, and add the
+CHANGELOG entry. When that reaches `main`, the release workflow tests it,
+creates the tag `v<version>` and publishes the zip.
 
 By contributing you agree that your contribution is released under the Apache License 2.0 and covered by `DISCLAIMER.md`.

@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
+### Added
+- SEO-17: pages that no other page links to (orphans), for plain-HTML projects, with relative and clean URLs resolved.
+- SEO-18: internal links whose text says nothing about where they go ("click here", "read more" and their Italian forms).
+- `seo.md`: pages for people ready to act, internal links, topical focus, links from other sites and Google's link-spam rules, local listings on Google, Bing and Apple, and visibility in AI answers, each with its source and with correlation studies labelled as such. New manual checks M-SEO-2 to M-SEO-5.
+
+### Changed
+- Sources re-verified on 2026-12-15: Digital Omnibus still under negotiation, Apple Business Connect replaced by Apple Business, Bing Places moved to bing.com/forbusiness.
+- A release is now made when `main` gets a version that has no release yet; the tag is created on that commit.
+- The tagline names everything placet covers, not only the law.
+
 ## [1.0.0] - 2026-12-10
 
 ### Added
@@ -20,5 +32,6 @@ All notable changes to this project are documented here. The format follows
 - Security header configs for Netlify/Cloudflare Pages, Vercel, nginx, Apache, Next.js.
 - 17 reference guides with official sources verified on 2026-12-10.
 
-[Unreleased]: https://github.com/rlpb/placet/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/rlpb/placet/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/rlpb/placet/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/rlpb/placet/releases/tag/v1.0.0

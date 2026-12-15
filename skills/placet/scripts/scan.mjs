@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 // ---------------------------------------------------------------- CLI
 const argv = process.argv.slice(2);
@@ -115,6 +115,8 @@ const C = {
   'SEO-14': ['P2', '<title> longer than ~60 characters', 'seo.md#titles'],
   'SEO-15': ['P2', 'Duplicate <title> across pages', 'seo.md#titles'],
   'SEO-16': ['P2', 'robots.txt does not reference the sitemap', 'seo.md#sitemap'],
+  'SEO-17': ['P2', 'Page that no other page links to (orphan)', 'seo.md#internal-links'],
+  'SEO-18': ['P2', 'Internal link with generic text ("clicca qui", "scopri di più")', 'seo.md#internal-links'],
   'PERF-01': ['P1', 'Very large image file (> 400 KB)', 'performance.md#images'],
   'PERF-02': ['P2', 'Heavy JPEG/PNG: convert to AVIF/WebP', 'performance.md#images'],
   'PERF-03': ['P2', 'Image without width/height (layout shift)', 'performance.md#cls'],
@@ -669,6 +671,47 @@ for (const f of markup) {
   const r = rel(f.full);
   if (/(grazie|thank|success|conferma|confirm|admin|preview|staging|draft|404|not-found|login|account|cart|carrello|checkout)/i.test(r)) continue;
   add('SEO-13', f.full, m.index, f.text, m[0], (HOME_RE.test(r) || GLOBAL_RE.test(r)) ? 'Found in the home page or a shared layout: the whole site may be hidden from Google.' : 'Remove unless this page must stay out of search results.');
+}
+
+// Internal links. Orphans can only be judged on plain HTML files, where every page is a file;
+// generic anchor text is checked in any markup.
+const GENERIC_ANCHOR = /^(clicca qui|clicca|qui|qua|click here|click|here|leggi di più|leggi di piu|leggi tutto|leggi|scopri di più|scopri di piu|scopri|continua|vai|di più|altro|link|read more|learn more|more|more info|find out more)$/i;
+const isInternalHref = (h) => h && !/^(https?:)?\/\//i.test(h) && !/^(mailto|tel|sms|javascript|data):/i.test(h) && !h.startsWith('#') && !/[{}$]/.test(h);
+const staticPages = htmlDocs.filter((f) => ['.html', '.htm'].includes(f.ext));
+const linked = new Map(); // target page -> pages that link to it
+const linkTo = (t, from) => { if (!linked.has(t)) linked.set(t, new Set()); linked.get(t).add(from); };
+for (const f of markup) {
+  const text = stripComments(f.text);
+  const lower = text.toLowerCase();
+  for (const { index, tag: open } of tags(text, 'a')) {
+    const href = attr(open, 'href');
+    if (!isInternalHref(href)) continue;
+    const end = lower.indexOf('</a', index + open.length);
+    const inner = end < 0 ? '' : text.slice(index + open.length, end);
+    const label = inner.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/[\s.…:!»›→>-]+$/u, '').replace(/\s+/g, ' ').trim();
+    if (GENERIC_ANCHOR.test(label) && !attr(open, 'aria-label')) add('SEO-18', f.full, index, text, `${label} → ${href}`, 'Use words that say where the link goes: they help both search engines and screen readers.');
+    if (!['.html', '.htm'].includes(f.ext)) continue;
+    let target = href.split(/[?#]/)[0];
+    try { target = decodeURI(target); } catch { /* keep as is */ }
+    const from = path.posix.dirname(rel(f.full));
+    target = target.startsWith('/') ? target.slice(1) : path.posix.join(from === '.' ? '' : from, target);
+    target = path.posix.normalize(target || '.').replace(/^\.\/?/, '');
+    if (target === '' || target.endsWith('/')) target += 'index.html';
+    const src = rel(f.full);
+    linkTo(target, src);
+    if (!path.posix.extname(target)) { linkTo(`${target}.html`, src); linkTo(`${target}/index.html`, src); }
+  }
+}
+if (staticPages.length >= 2) {
+  for (const f of staticPages) {
+    const r = rel(f.full);
+    if (HOME_RE.test(r) && !r.includes('/')) continue;
+    if (/(^|\/)(404|not-found|grazie|thank-?you|thanks|success|conferma|confirmation|google[0-9a-f]+|yandex_[0-9a-f]+|BingSiteAuth)\.html?$/i.test(r)) continue;
+    if (/<meta[^>]*name\s*=\s*["']robots["'][^>]*noindex/i.test(f.text)) continue;
+    const from = new Set([...(linked.get(r) || []), ...(linked.get(r.replace(/\.htm$/i, '.html')) || [])]);
+    from.delete(r);
+    if (!from.size) add('SEO-17', f.full, null, null, null, 'Link it from a related page or the menu, or remove it if it is no longer needed. Menus built by JavaScript are not seen by this check: confirm in the browser.');
+  }
 }
 
 // ---------------------------------------------------------------- performance, IP

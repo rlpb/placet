@@ -128,6 +128,12 @@ Severity: **P0** = blocker (legal exposure, data leaking before consent, site no
 | SEO-10/11 | P2/P1 | Valid JSON-LD (Organization/LocalBusiness with vatID, Product…) | all | S | seo.md#schema |
 | SEO-12 | P1 | Viewport meta / mobile-friendly | all | S | seo.md#mobile |
 | M-SEO-1 | P1 | Search Console + Bing Webmaster Tools, sitemap submitted | all | M | seo.md#tools |
+| SEO-17 | P2 | Every indexable page is linked from at least one other page (no orphans) | all | S | seo.md#internal-links |
+| SEO-18 | P2 | Internal links use descriptive text, not "clicca qui" / "scopri di più" | all | S | seo.md#internal-links |
+| M-SEO-2 | P1 | One page per service/product answering what buyers search (service + place, price, comparison) | businesses | M | seo.md#intent |
+| M-SEO-3 | P2 | Content grouped around the core services; no off-topic pages written only for traffic | all | M | seo.md#focus |
+| M-SEO-4 | P1 | No link schemes (bought links, link exchanges, automated links); paid links marked `rel="sponsored"`; local listings (Google, Bing, Apple) consistent with the footer | all | M | seo.md#links |
+| M-SEO-5 | P2 | Facts stated plainly for AI answers; Bing Webmaster Tools set up; AI referrals measured | all | M | seo.md#ai-answers |
 
 ## Performance (Core Web Vitals, p75 of real users)
 

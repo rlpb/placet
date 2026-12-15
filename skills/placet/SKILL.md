@@ -1,17 +1,17 @@
 ---
 name: placet
-description: Audits and fixes websites, especially ones built with AI or by non-experts, against EU and Italian rules, and improves security, accessibility and SEO. A support tool, not legal advice. Covers GDPR privacy policy, Garante cookie banner with real prior blocking, Google Fonts and every third-party request before consent, P.IVA and company data, consumer law (online withdrawal button art. 54-bis, checkout, discounts, reviews, green claims, GPSR), European Accessibility Act and WCAG 2.2, security headers and secrets, AI Act chatbot disclosure, technical SEO and Core Web Vitals. Use when building, reviewing, launching or fixing a website, landing page or online shop, or when the user mentions cookie banner, privacy or cookie policy, GDPR, Garante, partita IVA, "sito a norma", legal compliance, accessibility, security headers, SEO audit, or asks to make a site legal, safe or professional.
+description: Audits and fixes websites, especially ones built with AI or by non-experts, against EU and Italian rules, and improves security, accessibility and SEO. A support tool, not legal advice. Covers GDPR privacy policy, Garante cookie banner with real prior blocking, Google Fonts and every third-party request before consent, P.IVA and company data, consumer law (online withdrawal button art. 54-bis, checkout, discounts, reviews, green claims, GPSR), European Accessibility Act and WCAG 2.2, security headers and secrets, AI Act chatbot disclosure, SEO (technical, internal links, pages for buyers, local listings, visibility in AI answers) and Core Web Vitals. Use when building, reviewing, launching or fixing a website, landing page or online shop, or when the user mentions cookie banner, privacy or cookie policy, GDPR, Garante, partita IVA, "sito a norma", legal compliance, accessibility, security headers, SEO audit, or asks to make a site legal, safe or professional.
 license: Apache-2.0. Complete terms in LICENSE.txt and DISCLAIMER.md
 compatibility: Works with any agent that can read files. Scripts need Node.js 22+; audit-live.mjs also needs Playwright (npm i -D playwright) and optionally axe-core.
 metadata:
-  version: "1.0.0"
-  last-verified: "2026-12-10"
+  version: "1.1.0"
+  last-verified: "2026-12-15"
   jurisdiction: "EU + Italy"
 ---
 
 # placet: website checks and fixes for EU and Italian rules
 
-*Placet* is Latin for "it is approved". This skill checks a website against EU and Italian rules, fixes the problems it can, and brings it to a sound technical standard.
+*Placet* is Latin for "it is approved". This skill checks a website against EU and Italian rules, fixes the problems it can, and brings it to a sound technical standard: secure, accessible, fast and easy to find.
 
 It is a support tool, **not legal advice and not a guarantee of compliance** (see `DISCLAIMER.md`). Never tell the user that the site "is compliant", "is legal" or "is safe": say which checks pass and which are open. Every report ends with the disclaimer below, and you recommend a professional for regulated or high-risk activities (health, finance, minors, special categories of data, large e-commerce).
 
@@ -66,7 +66,7 @@ Read the referenced file **before** fixing each area (they contain the exact rul
 | 5 | AI | Chatbot disclosure, AI media labels | `ai-act.md` |
 | 6 | Security | HTTPS/redirects, headers config for the host, security.txt, `.gitignore` for `.env` | `security.md`, `assets/headers/` |
 | 7 | Accessibility | lang, alt, labels, names, focus, zoom, contrast, keyboard; statement if EAA applies | `accessibility.md` |
-| 8 | SEO | robots/noindex, titles/descriptions, canonical, OG, favicon set, sitemap, 404 with status 404, JSON-LD with `vatID` | `seo.md` |
+| 8 | SEO | robots/noindex, titles/descriptions, canonical, OG, favicon set, sitemap, 404 with status 404, JSON-LD with `vatID`; internal links with descriptive text and no orphan pages; one page per service answering what buyers search | `seo.md` |
 | 9 | Performance and UX | Hero image, AVIF/WebP, dimensions, defer scripts; CTA, form errors, thank-you page | `performance.md`, `ux-conversion.md` |
 | 10 | Marketing, licences | Newsletter opt-in/unsubscribe, e-mail open tracking; asset licences | `email-marketing.md`, `licenses-ip.md` |
 
@@ -83,7 +83,7 @@ Profile and assumptions: …
 ## Needs your input (Dati da fornire / decisions)   ← placeholders left, choices to make
 ## Still open and why
 ## Manual checks done / to do
-## Next steps after launch   ← Search Console + Bing, sitemap, search-console-playbook.md in 2-3 months, renew security.txt yearly, re-run placet after adding any new service
+## Next steps after launch   ← Search Console + Bing Webmaster Tools, sitemap, Google Business Profile + Bing Places + Apple Business, links only from real partners (seo.md#links), search-console-playbook.md in 2-3 months, renew security.txt yearly, re-run placet after adding any new service
 ---
 Questo report è un aiuto, non una consulenza legale né una garanzia di conformità. Verifica le modifiche, fai controllare i testi legali da un professionista quando serve. Dettagli in DISCLAIMER.md della skill placet.
 ```

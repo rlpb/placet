@@ -4,14 +4,14 @@
 
 # placet
 
-**Checks a website against EU and Italian rules, then fixes what it can.**
+**Checks and fixes websites: law, privacy, security, accessibility, SEO.**
 An Agent Skill for AI coding agents, for sites built with AI tools or by people who don't do this for a living.
 
 [![CI](https://github.com/rlpb/placet/actions/workflows/ci.yml/badge.svg)](https://github.com/rlpb/placet/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/rlpb/placet?display_name=tag&sort=semver)](https://github.com/rlpb/placet/releases/latest)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-black.svg)](LICENSE)
 [![Node 22+](https://img.shields.io/badge/node-22%2B-blue.svg)](package.json)
-[![Sources verified 2026-12-10](https://img.shields.io/badge/sources%20verified-2026--12--10-lightgrey.svg)](skills/placet/references/sources.md)
+[![Sources verified 2026-12-15](https://img.shields.io/badge/sources%20verified-2026--12--15-lightgrey.svg)](skills/placet/references/sources.md)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/rlpb_)
 
 [Install](#install) · [What it checks](#what-it-checks) · [How it works](#how-the-agent-works) · [Limits](#what-placet-is-not) · [FAQ](#faq) · [Italiano](README.it.md)
@@ -53,7 +53,7 @@ missing, so that the agent which built the site can also repair it.
 | Accessibility | European Accessibility Act (D.Lgs. 82/2022), WCAG 2.2 AA with axe-core, keyboard use, contrast, labels |
 | Security | HTTPS, security headers, secret keys in front-end code, `.env` files, security.txt |
 | AI Act | Telling users they are talking to an AI chatbot (art. 50, from 2 August 2026) |
-| SEO and performance | robots.txt and noindex mistakes, titles, canonical, Open Graph, sitemap, real 404 status, JSON-LD, Core Web Vitals |
+| SEO and performance | robots.txt and noindex mistakes, titles, canonical, Open Graph, sitemap, real 404 status, JSON-LD, Core Web Vitals, pages nothing links to, "click here" links, one page per service, honest links and local listings (Google, Bing, Apple), visibility in AI answers |
 
 The full list, with IDs and priorities, is in
 [`references/checklist.md`](skills/placet/references/checklist.md).
@@ -148,7 +148,7 @@ skills/placet/
   the site is compliant. placet never writes that a site is "compliant",
   "legal" or "safe", and its reports end by saying so.
 - **Not finished law.** Rules and their interpretation change. Everything was
-  verified on 2026-12-10, and the items most likely to move are marked in
+  verified on 2026-12-15, and the items most likely to move are marked in
   [`references/sources.md`](skills/placet/references/sources.md).
 - **Not enough for regulated or high-risk activities.** Health, finance,
   gambling, minors, large-scale processing: those need a professional review.

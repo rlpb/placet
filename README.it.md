@@ -4,14 +4,14 @@
 
 # placet
 
-**Controlla un sito rispetto alle regole europee e italiane, poi corregge quello che può.**
+**Controlla e corregge i siti: legge, privacy, sicurezza, accessibilità, SEO.**
 Una Agent Skill per agenti AI di programmazione, pensata per i siti fatti con l'AI o da chi non lo fa di mestiere.
 
 [![CI](https://github.com/rlpb/placet/actions/workflows/ci.yml/badge.svg)](https://github.com/rlpb/placet/actions/workflows/ci.yml)
 [![Ultima release](https://img.shields.io/github/v/release/rlpb/placet?display_name=tag&sort=semver)](https://github.com/rlpb/placet/releases/latest)
 [![Licenza: Apache 2.0](https://img.shields.io/badge/licenza-Apache%202.0-black.svg)](LICENSE)
 [![Node 22+](https://img.shields.io/badge/node-22%2B-blue.svg)](package.json)
-[![Fonti verificate 2026-12-10](https://img.shields.io/badge/fonti%20verificate-2026--12--10-lightgrey.svg)](skills/placet/references/sources.md)
+[![Fonti verificate 2026-12-15](https://img.shields.io/badge/fonti%20verificate-2026--12--15-lightgrey.svg)](skills/placet/references/sources.md)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-sostieni-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/rlpb_)
 
 [Installazione](#installazione) · [Cosa controlla](#cosa-controlla) · [Come lavora](#come-lavora-lagente) · [Limiti](#cosa-placet-non-è) · [Domande](#domande-frequenti) · [English](README.md)
@@ -55,7 +55,7 @@ può anche ripararlo.
 | Accessibilità | European Accessibility Act (D.Lgs. 82/2022), WCAG 2.2 AA con axe-core, tastiera, contrasto, etichette |
 | Sicurezza | HTTPS, header di sicurezza, chiavi segrete nel codice front-end, file `.env`, security.txt |
 | AI Act | Avvisare che si sta parlando con un chatbot (art. 50, dal 2 agosto 2026) |
-| SEO e prestazioni | Errori in robots.txt e noindex, title, canonical, Open Graph, sitemap, vero stato 404, JSON-LD, Core Web Vitals |
+| SEO e prestazioni | Errori in robots.txt e noindex, title, canonical, Open Graph, sitemap, vero stato 404, JSON-LD, Core Web Vitals, pagine che nessuno linka, link "clicca qui", una pagina per ogni servizio, link onesti e schede locali (Google, Bing, Apple), visibilità nelle risposte delle AI |
 
 L'elenco completo, con codici e priorità, è in
 [`references/checklist.md`](skills/placet/references/checklist.md).
@@ -150,7 +150,7 @@ skills/placet/
   trovato nulla, non che il sito è conforme. placet non scrive mai che un sito è
   "a norma", "legale" o "sicuro", e i suoi report terminano dicendolo.
 - **Non è legge definitiva.** Le norme e la loro interpretazione cambiano. Tutto
-  è verificato al 10/12/2026, e le voci più soggette a cambiare sono segnalate
+  è verificato al 15/12/2026, e le voci più soggette a cambiare sono segnalate
   in [`references/sources.md`](skills/placet/references/sources.md).
 - **Non basta per attività regolamentate o ad alto rischio.** Sanità, finanza,
   gioco, minori, trattamenti su larga scala: lì serve la verifica di un professionista.

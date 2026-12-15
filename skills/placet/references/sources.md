@@ -1,6 +1,6 @@
 # Sources
 
-**Last verified: 2026-12-10.** If today is more than 12 months later, or the user's project is outside Italy, re-verify the items marked ⏱ (moving targets) with a web search before relying on them, and tell the user what changed. Prefer official sources (Normattiva, EUR-Lex, Garante, AgID, AGCM, MIMIT, Google Search Central).
+**Last verified: 2026-12-15.** If today is more than 12 months later, or the user's project is outside Italy, re-verify the items marked ⏱ (moving targets) with a web search before relying on them, and tell the user what changed. Prefer official sources (Normattiva, EUR-Lex, Garante, AgID, AGCM, MIMIT, Google Search Central).
 
 ## Privacy and cookies
 - GDPR, Reg. (UE) 2016/679: https://eur-lex.europa.eu/eli/reg/2016/679/oj
@@ -9,7 +9,7 @@
 - Garante, Linee guida in materia di utilizzo di tracking pixel nelle comunicazioni di posta elettronica, provv. n. 284 of 17 April 2026 (doc. web 10241943, GU n. 98 of 29 April 2026; six months to comply, so in force from late October 2026): https://www.garanteprivacy.it/garante/doc.jsp?ID=10241943 and the Garante's summary page https://www.garanteprivacy.it/it/temi/tracking-pixel
 - Garante, page on minors and the 14-year threshold: https://www.garanteprivacy.it/temi/minori
 - ⏱ EU-US Data Privacy Framework: adequacy decision (UE) 2023/1795; General Court T-553/23 *Latombe*, 3 Sept 2025 (upheld); appeal C-703/25 P pending: https://eur-lex.europa.eu/eli/C/2025/6610/oj
-- ⏱ Digital Omnibus (cookie rules into GDPR art. 88a/88b): proposal of 19 Nov 2025, Council mandate Oct 2026, not adopted as of Dec 2026.
+- ⏱ Digital Omnibus (cookie rules into GDPR art. 88a/88b): proposal of 19 Nov 2025, Council mandate 21 Oct 2026, trilogues under way, not adopted as of 15 Dec 2026. Until it is, the Garante guidelines apply unchanged.
 - LG München I, 20.01.2022, 3 O 17493/20 (Google Fonts): https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2022-N-612
 - CJEU C-582/14 *Breyer* (dynamic IP = personal data); C-673/17 *Planet49* (no pre-ticked boxes).
 - Google, Consent mode overview (basic vs advanced): https://developers.google.com/tag-platform/security/concepts/consent-mode
@@ -44,6 +44,13 @@
 - Search Console regex filters (RE2): https://developers.google.com/search/blog/2021/06/regex-negative-match
 - ⏱ FAQ rich results discontinued 7 May 2026 (Google FAQPage documentation).
 - ⏱ Google on llms.txt / AI files not used by Search (Search Central, "AI features and your website", June 2026).
+- Google spam policies (link spam: bought links, excessive link exchanges, automated links): https://developers.google.com/search/docs/essentials/spam-policies
+- Zyppy, "23 Million Internal Links – SEO Case Study" (correlation study, 1,800 sites): https://zyppy.com/seo/internal-links/seo-study/
+- Google Content Warehouse API leak, `siteFocusScore` / `siteRadius` (May 2024; attributes named, weighting unknown): https://searchengineland.com/unpacking-googles-massive-search-documentation-leak-442716
+- Ahrefs, AI search traffic and conversions (June 2025, one site's data): https://ahrefs.com/blog/ai-search-traffic-conversions-ahrefs/
+- ⏱ Bing Places for Business (now at bing.com/forbusiness): https://www.bing.com/forbusiness
+- ⏱ Apple Business, which replaced Apple Business Connect on 14 April 2026: https://www.apple.com/newsroom/2026/03/introducing-apple-business-a-new-all-in-one-platform-for-businesses-of-all-sizes/
+- ⏱ Google core updates: a December 2026 core update was pre-announced on 24 Nov 2026; Google's guidance for core updates is unchanged (https://developers.google.com/search/docs/appearance/core-updates).
 
 ## Agent Skills format
 - Specification: https://agentskills.io/specification
